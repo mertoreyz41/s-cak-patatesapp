@@ -1,0 +1,13 @@
+1) Terminalde bu klasöre gir:   cd ~/Desktop/sicak-patates
+2) Kur:                          npm install
+3) Başlat:                       npm start
+4) Tarayıcıda aç:                http://localhost:3000
+
+Bilgisayar yavaşsa:              http://localhost:3000/?lite   (gölge ve kenar yumuşatma azaltılır)
+FPS sayacı için:                 http://localhost:3000/?fps
+Çarpışma kutularını görmek için: http://localhost:3000/?debug
+
+Kontroller: WASD/oklar hareket · E görev paneli (şifre / sigorta) · Boşluk atılma (bombalıyken)
+            Fare tekerleği yakınlaştır · TAB izleyiciyken oyuncu değiştir
+
+Görevler ortaktır: herkes (bombalı dahil) yapabilir. Panel açıkken yerinde durursun; bomba sana geçerse görev yarıda kalır. Esc: paneli kapatır.

@@ -1,0 +1,10 @@
+{
+	"appId": "com.mert.bomb1",
+	"appName": "BombBomb",
+	"webDir": "public",
+	"server": {
+		"url": "https://bombbomb-87cd9.web.app",
+		"cleartext": false
+	},
+	"packageClassList": []
+}

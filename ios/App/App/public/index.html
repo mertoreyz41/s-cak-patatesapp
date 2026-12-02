@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Sıcak Patates · Bomba Kaçışı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <!-- MENÜ -->
+  <section id="menu" class="screen active">
+    <div class="card">
+      <h1>Sıcak<br>Patates</h1>
+      <p class="sub">Bomba sende kalmasın. Görev yap, kaç, dokun.</p>
+      <label>Takma adın<input id="nick" maxlength="14" placeholder="örn. Kaan" autocomplete="off"></label>
+      <button id="btnCreate" class="primary">Oda oluştur</button>
+      <div class="or">ya da koda katıl</div>
+      <div class="row">
+        <input id="code" maxlength="4" placeholder="KOD" autocomplete="off">
+        <button id="btnJoin">Katıl</button>
+      </div>
+      <p id="menuErr" class="err"></p>
+    </div>
+  </section>
+
+  <!-- LOBİ -->
+  <section id="lobby" class="screen">
+    <div class="card">
+      <p class="sub">Oda kodu</p>
+      <div id="roomCode" class="bigcode">----</div>
+      <ul id="plist"></ul>
+      <div id="hostBox" class="hidden">
+        <label>Bomba süresi (sn)<input id="bombTime" type="number" min="20" max="300" value="90"></label>
+        <div class="row"><button id="btnAddBot">+ Bot ekle</button><button id="btnRemBot" class="ghost">− Bot çıkar</button></div>
+        <button id="btnStart" class="primary">Oyunu başlat</button>
+      </div>
+      <p id="waitMsg" class="sub hidden">Host oyunu başlatınca başlıyoruz.</p>
+      <p id="ver" class="sub"></p>
+      <button id="btnLeave" class="ghost">Odadan ayrıl</button>
+      <p id="lobbyErr" class="err"></p>
+    </div>
+  </section>
+
+  <!-- OYUN -->
+  <section id="game" class="screen">
+    <canvas id="gl"></canvas>
+    <canvas id="ov"></canvas>
+    <div id="loading" class="hidden">Harita yükleniyor…</div>
+    <div id="vignette"></div>
+    <div id="hud">
+      <div id="timer">90</div>
+      <div id="timerbar"><i></i></div>
+      <div id="info"></div>
+      <div id="dash" class="hidden"></div>
+    </div>
+    <div id="flash"></div>
+    <div id="prompt" class="hidden"><kbd>E</kbd> Görevi yap</div>
+    <div id="taskModal" class="hidden">
+      <div id="taskPanel">
+        <button id="taskX" aria-label="Kapat">✕</button>
+        <h3 id="taskTitle"></h3>
+        <div id="taskBody"></div>
+        <p id="taskStatus"></p>
+        <p id="taskWarn" class="hidden">⚠ Bombalı oyuncu yaklaşıyor! (Esc: panelden çık)</p>
+        <p id="taskTime"></p>
+      </div>
+    </div>
+    <div id="board"></div>
+    <canvas id="mini" width="240" height="150"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="help">WASD / ok tuşları: hareket · E: görev panelini aç · Boşluk: atılma · Tekerlek: yakınlaştır</div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }</script>
+  <script type="module" src="client.js?v=5"></script>
+</body>
+</html>
